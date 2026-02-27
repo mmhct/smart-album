@@ -173,8 +173,9 @@ class PhotoinAlbumFragment : Fragment(), PhotoinAlbumAdapter.OnPhotoClickListene
     private fun getNeedToChangePhotos(photos: ArrayList<Uri>): ArrayList<Uri> {
         val changedPhotos = ArrayList<Uri>()
         for (photo in photos) {
-            Log.d("getNeedToChangePhotos", "getNeedToChangePhotos: ${MyApplication.getInstance().getMainRepository()!!.getAlbumNameOfPhoto(photo.toString())}")
-            if (albumName != MyApplication.getInstance().getMainRepository()!!.getAlbumNameOfPhoto(photo.toString())) {
+            val photoAlbumName = MyApplication.getInstance().getMainRepository()!!.getAlbumNameOfPhoto(photo.toString())
+            Log.d("getNeedToChangePhotos", "getNeedToChangePhotos: $photoAlbumName")
+            if (albumName != photoAlbumName) {
                 changedPhotos.add(photo)
             }
         }
