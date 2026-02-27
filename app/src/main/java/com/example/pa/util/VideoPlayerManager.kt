@@ -64,15 +64,17 @@ class VideoPlayerManager(context: Context) {
                 .setAudioAttributes(audioAttributes, true)
                 .build()
 
-            this.playerView!!.setPlayer(player) // 将 player 设置给 PlayerView
+            this.playerView?.setPlayer(player) // 将 player 设置给 PlayerView
             addPlayerListener() // 仍然需要监听播放状态和错误
         }
 
         val mediaItem = MediaItem.fromUri(videoUri)
-        player!!.setMediaItem(mediaItem)
-        // 移除了 currentSpeed 的设置
-        player!!.prepare()
-        player!!.playWhenReady = true // 自动播放
+        player?.let {
+            it.setMediaItem(mediaItem)
+            // 移除了 currentSpeed 的设置
+            it.prepare()
+            it.playWhenReady = true // 自动播放
+        }
         Log.d(TAG, "Loading video: $videoUri")
     }
 

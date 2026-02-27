@@ -25,10 +25,10 @@ class Photo(
 
     init {
         // 从文件路径提取文件名
-        if (filePath != null) {
-            val lastSlash = filePath!!.lastIndexOf('/')
-            if (lastSlash >= 0 && lastSlash < filePath!!.length - 1) {
-                filename = filePath!!.substring(lastSlash + 1)
+        filePath?.let { path ->
+            val lastSlash = path.lastIndexOf('/')
+            if (lastSlash >= 0 && lastSlash < path.length - 1) {
+                filename = path.substring(lastSlash + 1)
             }
         }
     }
