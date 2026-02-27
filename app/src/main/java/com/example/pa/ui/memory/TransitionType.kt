@@ -1,7 +1,6 @@
-package com.example.pa.ui.memory;
+package com.example.pa.ui.memory
 
-
-public enum TransitionType {
+enum class TransitionType(val ffmpegFilterName: String) {
     FADE("fade"), // 淡入淡出
     SLIDE_LEFT("slideleft"), // 向左滑动
     SLIDE_RIGHT("slideright"), // 向右滑动
@@ -14,19 +13,8 @@ public enum TransitionType {
     // 例如: distance, dissolve, pixelize, radial, rectcrop, slidedown, slideleft, slideright, slideup,
     // wipedown, wipeleft, wiperight, wipeup, circlecrop, circletop, circleclose, horzclose,
     // horzopen, vertclose, vertopen, diagbl, diagbr, diagtl, diagtr, hlslice, hrslice,vuslice, vdslice
-    Distance("distance"),//渐渐远去
+    Distance("distance"), //渐渐远去
     DISSOLVE("dissolve"),
-    PIXELIZE("pixelize");
+    PIXELIZE("pixelize")
 //    RANDOM("random"); // TODO:希望能支持多种不同的切换模式
-
-
-    private final String ffmpegFilterName;
-
-    TransitionType(String ffmpegFilterName) {
-        this.ffmpegFilterName = ffmpegFilterName;
-    }
-
-    public String getFfmpegFilterName() {
-        return ffmpegFilterName;
-    }
 }
