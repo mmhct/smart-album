@@ -43,7 +43,7 @@ class UserTest {
             object : UserRepository.UserCallback<RegisterResponse> {
                 override fun onSuccess(result: RegisterResponse) {
                     // 只判断成功状态
-                    if (result.isSuccess) {
+                    if (result.success) {
                         println("注册成功")
                         Log.d("success", "注册成功: ")
                     } else {
@@ -67,7 +67,7 @@ class UserTest {
         userRepository.login("wang", "123456",
             object : UserRepository.UserCallback<LoginResponse> {
                 override fun onSuccess(result: LoginResponse) {
-                    if (result.isSuccess) {
+                    if (result.success) {
                         println("登录成功")
                         Log.d("success", "登录成功: ")
                     } else {
