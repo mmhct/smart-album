@@ -6,6 +6,7 @@ plugins {
     id("org.sonarqube") version "4.4.1.3373"
     id("jacoco")
     alias(libs.plugins.kotlin.android)
+    id("kotlin-kapt")
 }
 //sonarqube plugin configuration, 应当在依赖安装之后解析
 sonarqube {
@@ -15,7 +16,7 @@ sonarqube {
         property("sonar.projectVersion", "1.0")
         property("sonar.sources", "src/main/java")
         property("sonar.tests", "src/test/java")
-        property("sonar.language", "java")
+        property("sonar.language", "kotlin")
         property("sonar.sourceEncoding", "UTF-8")
         property("sonar.java.binaries", "build/intermediates/javac/debug")
         property("sonar.coverage.jacoco.xmlReportPaths", "${buildDir}/reports/jacoco/jacocoTestReport/jacocoTestReport.xml")
@@ -128,7 +129,7 @@ dependencies {
     implementation(libs.core.ktx)
 //    implementation(libs.firebase.appdistribution.gradle)
     testImplementation(libs.ext.junit)
-    annotationProcessor(libs.compiler)
+    kapt(libs.compiler)
     implementation(libs.appcompat)
     implementation(libs.material)
     implementation(libs.constraintlayout)
